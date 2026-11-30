@@ -114,6 +114,11 @@
       "date": "2026-11-23",
       "account_value": 11240.68,
       "dow_level": 49683.4
+    },
+    {
+      "date": "2026-11-30",
+      "account_value": 11373.64,
+      "dow_level": 50884.1
     }
   ]
 }
