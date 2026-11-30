@@ -4,9 +4,9 @@ Reads screens/screen_YYYY-MM-DD.json (newest first) plus the published
 holdings.json and writes data/statements.json for the site (both the
 furton_website/ staging copy and the deployed docs/ copy): for each name the
 account holds, the last screen where the committee actually deliberated it,
-that screen's date, and the statement body verbatim with only the bold
-letterhead lines removed. Nothing else leaves the archive: no briefs, no
-blind votes, no deliberation transcripts, no token accounting.
+that screen's date, and the statement body verbatim with only the letterhead
+lines above it removed (see is_letterhead). Nothing else leaves the archive:
+no briefs, no blind votes, no deliberation transcripts, no token accounting.
 
 Supersedes the archived blind-vote publisher (furton_publish_committee.py,
 git history at 9e4ecd9).
@@ -18,14 +18,32 @@ Weekly use, after the rebalance screen and holdings snapshot:
 import glob
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 NL = chr(10)
 
+# The committee writes its letterhead a little differently from run to run.
+# Shapes seen in the archive, all above the first prose paragraph:
+#   **Furton Research Investment Committee ... Official Statement**    bold end to end
+#   ## Furton Research Investment Committee ... Official Statement     markdown heading
+#   **Investment:** GOOGL | **Position:** BUY | **Score:** 1.0         bold labels only
+LABEL = re.compile(r"^\*\*[A-Za-z][A-Za-z ]{1,28}:\*\*")
+RULE = re.compile(r"^(-{3,}|\*{3,}|_{3,})$")
+PROSE_MIN = 200  # a line this long is the statement itself, never letterhead
+
+
+def is_letterhead(s):
+    """True when one stripped, non-blank line is letterhead rather than prose."""
+    if len(s) >= PROSE_MIN:
+        return False
+    whole_bold = s.startswith("**") and s.endswith("**") and len(s) > 4 and "**" not in s[2:-2]
+    return whole_bold or s.startswith("#") or bool(RULE.match(s)) or bool(LABEL.match(s))
+
 
 def strip_letterhead(text):
-    """Drop up to three leading whole-line-bold letterhead lines."""
+    """Drop up to three leading letterhead lines; everything after stays verbatim."""
     lines = text.split(NL)
     i, dropped = 0, 0
     while i < len(lines):
@@ -33,7 +51,7 @@ def strip_letterhead(text):
         if not s:
             i += 1
             continue
-        if dropped < 3 and s.startswith("**") and s.endswith("**") and len(s) > 4 and "**" not in s[2:-2]:
+        if dropped < 3 and is_letterhead(s):
             dropped += 1
             i += 1
             continue
