@@ -1,60 +1,70 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-07",
   "holdings": [
     {
       "ticker": "GOOGL",
       "name": "Alphabet Inc.",
-      "committee_weight_pct": 14.13
-    },
-    {
-      "ticker": "DIS",
-      "name": "Walt Disney Co.",
-      "committee_weight_pct": 12.79
-    },
-    {
-      "ticker": "AXP",
-      "name": "American Express Co.",
-      "committee_weight_pct": 12.11
+      "committee_weight_pct": 11.22
     },
     {
       "ticker": "NVDA",
       "name": "NVIDIA Corp.",
-      "committee_weight_pct": 11.3
-    },
-    {
-      "ticker": "AMZN",
-      "name": "Amazon.com Inc.",
-      "committee_weight_pct": 10.23
-    },
-    {
-      "ticker": "CRM",
-      "name": "Salesforce Inc.",
-      "committee_weight_pct": 9.95
-    },
-    {
-      "ticker": "HON",
-      "name": "Honeywell International Inc.",
-      "committee_weight_pct": 8.07
-    },
-    {
-      "ticker": "MSFT",
-      "name": "Microsoft Corp.",
-      "committee_weight_pct": 7.6
-    },
-    {
-      "ticker": "CVX",
-      "name": "Chevron Corp.",
-      "committee_weight_pct": 4.71
+      "committee_weight_pct": 11.22
     },
     {
       "ticker": "UNH",
       "name": "UnitedHealth Group Inc.",
-      "committee_weight_pct": 4.71
+      "committee_weight_pct": 10.15
     },
     {
-      "ticker": "MRK",
-      "name": "Merck & Co. Inc.",
-      "committee_weight_pct": 4.41
+      "ticker": "CRM",
+      "name": "Salesforce Inc.",
+      "committee_weight_pct": 9.72
+    },
+    {
+      "ticker": "MSFT",
+      "name": "Microsoft Corp.",
+      "committee_weight_pct": 8.31
+    },
+    {
+      "ticker": "AMZN",
+      "name": "Amazon.com Inc.",
+      "committee_weight_pct": 8.12
+    },
+    {
+      "ticker": "TRV",
+      "name": "Travelers Cos. Inc.",
+      "committee_weight_pct": 7.92
+    },
+    {
+      "ticker": "MCD",
+      "name": "McDonald's Corp.",
+      "committee_weight_pct": 7.67
+    },
+    {
+      "ticker": "AXP",
+      "name": "American Express Co.",
+      "committee_weight_pct": 7.65
+    },
+    {
+      "ticker": "HON",
+      "name": "Honeywell International Inc.",
+      "committee_weight_pct": 7.29
+    },
+    {
+      "ticker": "GS",
+      "name": "Goldman Sachs Group Inc.",
+      "committee_weight_pct": 3.73
+    },
+    {
+      "ticker": "DIS",
+      "name": "Walt Disney Co.",
+      "committee_weight_pct": 3.5
+    },
+    {
+      "ticker": "JPM",
+      "name": "JPMorgan Chase & Co.",
+      "committee_weight_pct": 3.5
     }
   ]
 }
