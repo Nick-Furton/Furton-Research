@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "holdings": [
     {
       "ticker": "GOOGL",
       "name": "Alphabet Inc.",
-      "committee_weight_pct": 11.22
-    },
-    {
-      "ticker": "NVDA",
-      "name": "NVIDIA Corp.",
-      "committee_weight_pct": 11.22
-    },
-    {
-      "ticker": "UNH",
-      "name": "UnitedHealth Group Inc.",
-      "committee_weight_pct": 10.15
-    },
-    {
-      "ticker": "CRM",
-      "name": "Salesforce Inc.",
-      "committee_weight_pct": 9.72
+      "committee_weight_pct": 11.12
     },
     {
       "ticker": "MSFT",
       "name": "Microsoft Corp.",
-      "committee_weight_pct": 8.31
+      "committee_weight_pct": 11.12
     },
     {
-      "ticker": "AMZN",
-      "name": "Amazon.com Inc.",
-      "committee_weight_pct": 8.12
-    },
-    {
-      "ticker": "TRV",
-      "name": "Travelers Cos. Inc.",
-      "committee_weight_pct": 7.92
-    },
-    {
-      "ticker": "MCD",
-      "name": "McDonald's Corp.",
-      "committee_weight_pct": 7.67
+      "ticker": "NVDA",
+      "name": "NVIDIA Corp.",
+      "committee_weight_pct": 11.12
     },
     {
       "ticker": "AXP",
       "name": "American Express Co.",
-      "committee_weight_pct": 7.65
+      "committee_weight_pct": 9.79
+    },
+    {
+      "ticker": "CRM",
+      "name": "Salesforce Inc.",
+      "committee_weight_pct": 9.69
     },
     {
       "ticker": "HON",
       "name": "Honeywell International Inc.",
-      "committee_weight_pct": 7.29
+      "committee_weight_pct": 9.53
     },
     {
-      "ticker": "GS",
-      "name": "Goldman Sachs Group Inc.",
-      "committee_weight_pct": 3.73
+      "ticker": "AMZN",
+      "name": "Amazon.com Inc.",
+      "committee_weight_pct": 8.34
     },
     {
       "ticker": "DIS",
       "name": "Walt Disney Co.",
-      "committee_weight_pct": 3.5
+      "committee_weight_pct": 6.79
+    },
+    {
+      "ticker": "CAT",
+      "name": "Caterpillar Inc.",
+      "committee_weight_pct": 6.77
+    },
+    {
+      "ticker": "NKE",
+      "name": "Nike Inc.",
+      "committee_weight_pct": 4.17
+    },
+    {
+      "ticker": "UNH",
+      "name": "UnitedHealth Group Inc.",
+      "committee_weight_pct": 4.17
+    },
+    {
+      "ticker": "HD",
+      "name": "Home Depot Inc.",
+      "committee_weight_pct": 3.93
     },
     {
       "ticker": "JPM",
       "name": "JPMorgan Chase & Co.",
-      "committee_weight_pct": 3.5
+      "committee_weight_pct": 3.47
     }
   ]
 }
