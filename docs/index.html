@@ -495,6 +495,7 @@ document.querySelector('.nav-menu .sheet')?.addEventListener('click',e=>{if(e.ta
         <span class="bpills">
           <button class="bpill on" data-b="dow" style="--dc:#e09a2f"><span class="dot"></span>Dow 30</button>
           <button class="bpill" data-b="spy" style="--dc:#7c86a0"><span class="dot"></span>S&amp;P 500</button>
+          <button class="bpill" data-b="ndq" style="--dc:#35b5c9"><span class="dot"></span>Nasdaq 100</button>
         </span></h3>
       <div class="chartbox tall"><canvas id="c-growth"></canvas></div>
       <p class="note">The committee line is total account value (dividends reinvest automatically at the broker) while the Dow price index excludes dividends, giving the headline a small structural tailwind. This is disclosed rather than adjusted; the weekly public record in <b>Record &amp; Notes</b> is the audited baseline.</p>
@@ -740,8 +741,8 @@ document.querySelector('.nav-menu .sheet')?.addEventListener('click',e=>{if(e.ta
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const state = { charts:{}, an:null, sortKey:'value', sortDir:-1, bench:{dow:true, spy:false} };
-const BENCH_KEYS = ['dow','spy'];
+const state = { charts:{}, an:null, sortKey:'value', sortDir:-1, bench:{dow:true, spy:false, ndq:false} };
+const BENCH_KEYS = ['dow','spy','ndq'];
 
 const money = (v,dec=2)=> v==null?'-':(v<0?'-':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 const money0 = v => money(v, Math.abs(v)>=10000?0:2);
@@ -877,8 +878,8 @@ function renderAnalytics(d){
   /* growth of $10,000 (index series is base-100; scale to dollars) */
   const toDollars = a => (a||[]).map(v=>v==null?null:v*100);
   const ctxG = $('c-growth').getContext('2d');
-  const benchData = { dow:toDollars(s.bench_dow), spy:toDollars(s.bench_spy) };
-  const benchStyle = { dow:[d.dow_label||'Dow 30','#e09a2f',[2,3]], spy:['S&P 500 (SPY)','#7c86a0',[5,4]] };
+  const benchData = { dow:toDollars(s.bench_dow), spy:toDollars(s.bench_spy), ndq:toDollars(s.bench_ndq) };
+  const benchStyle = { dow:[d.dow_label||'Dow 30','#e09a2f',[2,3]], spy:['S&P 500 (SPY)','#7c86a0',[5,4]], ndq:['Nasdaq 100 (QQQ)','#35b5c9',[8,3,2,3]] };
   mkChart('c-growth',{type:'line',
     data:{labels:s.dates,datasets:[
       {label:'Committee',data:toDollars(s.index),borderColor:'#6d7cff',backgroundColor:grad(ctxG,'109,124,255',.25,0),fill:true,borderWidth:2,pointRadius:s.dates.length<30?2.5:0,tension:.15},
@@ -1089,7 +1090,7 @@ function renderRecord(d){
 
   $('coverage').innerHTML=
     `Period: <b>${d.period.start} → ${d.period.end}</b> (${d.period.trading_days} trading days)<br>`+
-    `Benchmark: <b>${d.dow_label||'Dow Jones'}</b> · secondary S&amp;P 500 (SPY)<br>`+
+    `Benchmark: <b>${d.dow_label||'Dow Jones'}</b> · secondary S&amp;P 500 (SPY), Nasdaq 100 (QQQ)<br>`+
     `Risk-free rate for Sharpe/Sortino: <b>3.8%</b><br>`+
     (d.income&&d.income.realized_and_income!=null?`Realized + income to date: <b>${money(d.income.realized_and_income)}</b><br>`:'')+
     (d.income&&d.income.treatment?`Dividends: <b>${d.income.treatment}</b><br>`:'')+

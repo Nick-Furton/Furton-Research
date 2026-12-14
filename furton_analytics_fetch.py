@@ -29,11 +29,12 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "market_cache"
 
 # Every symbol the account has ever held (union of tradelog positions), plus
-# SPY for the modeled-risk block. HONA (the June spin-off) has no reliable
+# SPY for the modeled-risk block and QQQ for the Nasdaq 100 comparison line on
+# the growth chart (added 2026-12-14). HONA (the June spin-off) has no reliable
 # series; the generator carries it at snapshot price per the published note.
 SYMBOLS = ["AMGN", "AMZN", "AXP", "CAT", "CRM", "CVX", "DIS", "GOOGL", "GS", "HD", "HON",
            "JNJ", "JPM", "KO", "MCD", "MMM", "MRK", "MSFT", "NKE", "NVDA", "SHW",
-           "TRV", "UNH", "V", "VZ", "SPY"]
+           "TRV", "UNH", "V", "VZ", "SPY", "QQQ"]
 YAHOO_SYMBOLS = ["^DJI"]
 
 

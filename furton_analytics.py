@@ -322,6 +322,13 @@ def build(asof, through, no_splice=False):
         chunk = port_r[i - ROLL:i]
         rv_dates.append(win[i])
         rv_vals.append(round(std(chunk) * math.sqrt(252) * 100, 2))
+    # Nasdaq 100 comparison line (QQQ, raw Tiingo closes like SPY; added
+    # 2026-12-14). A chart option only: no headline or modeled stat uses it.
+    qqq = series.get("QQQ", {})
+    qqq_gap = [d for d in days if d not in qqq]
+    if qqq_gap:
+        raise SystemExit(f"QQQ cache lacks {qqq_gap[0]} .. {qqq_gap[-1]}: run "
+                         f"furton_analytics_fetch.py with QQQ in the --force list")
     series_block = {
         "dates": days,
         "value": [round(v, 2) for v in vals],
@@ -330,6 +337,8 @@ def build(asof, through, no_splice=False):
                       for d in days],
         "bench_spy": [round(series["SPY"][d]["close"]
                             / series["SPY"][START]["close"] * 100, 3)
+                      for d in days],
+        "bench_ndq": [round(qqq[d]["close"] / qqq[START]["close"] * 100, 3)
                       for d in days],
         "underwater": underwater,
         "rolling_vol": {"dates": rv_dates, "vals": rv_vals},
